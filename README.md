@@ -80,9 +80,6 @@ This project is an independent creation for artistic and technical demonstration
 ## Credits
 
 - **Original Author:** **Abhishek Kumar (KMaar)** — [SudoKMaar/mcu-doomsday-clock](https://github.com/SudoKMaar/mcu-doomsday-clock)
-  - Portfolio: [kmaar.vercel.app](https://kmaar.vercel.app)
-  - GitHub: [@SudoKMaar](https://github.com/SudoKMaar)
-  - LinkedIn: [AbhishekKMaar](https://www.linkedin.com/in/AbhishekKMaar)
 - **Indonesia Customization:** **NabiilDev**
 
 ## License
