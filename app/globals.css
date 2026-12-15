@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cooper Hewitt';
+  src: url('/CooperHewitt-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+  --font-marvel: "Anton", sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-cinzel: var(--font-cinzel), serif;
+}
+
+:root {
+  --x: 50%;
+  --y: 50%;
+  --nx: 0;
+  --ny: 0;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+::selection {
+  background: rgba(46, 125, 91, 0.45);
+  color: #f3f6f4;
+}
+
+.now-showing-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(147, 192, 166, 0.35) transparent;
+}
+.now-showing-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.now-showing-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.now-showing-scroll::-webkit-scrollbar-thumb {
+  background: rgba(147, 192, 166, 0.35);
+  border-radius: 3px;
+}
+
+body,
+html {
+  @apply w-full h-full overflow-hidden bg-black m-0 p-0;
+}
+
+/* Scene animations - need .active parent selector */
+.scene.active {
+  animation: sceneEntry 1s ease-out forwards;
+}
+.scene.active .bg-base {
+  animation: introFade 5s ease-out forwards;
+}
+.scene.active .god-rays {
+  animation: rotateRays 80s linear infinite;
+}
+.scene.active .ambient-glow {
+  animation: introGlow 5s ease-out forwards, pulseBurst 5s ease-in-out infinite alternate;
+}
+.scene.active .fog-layer {
+  animation: fogMove 20s infinite alternate ease-in-out, introFade 6s ease-out forwards;
+}
+.scene.active .countdown-container {
+  animation: textEntry 2s ease-out 0.5s forwards;
+}
+
+/* Complex backgrounds with CSS variables - can't do in Tailwind */
+.god-rays {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(0, 0, 0, 1) 0deg,
+    rgba(0, 0, 0, 1) 10deg,
+    rgba(255, 255, 255, 0.1) 15deg,
+    rgba(255, 255, 255, 0.3) 18deg,
+    rgba(255, 255, 255, 0.575) 21deg,
+    rgba(0, 0, 0, 0.301) 25deg
+  );
+  mask-image: radial-gradient(circle, black 0%, transparent 60%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 60%);
+}
+
+.faux-3d-shadow {
+  background: radial-gradient(
+    circle at calc(50% - var(--nx) * 30vmin) calc(50% - var(--ny) * 30vmin),
+    transparent 20%,
+    rgba(0, 0, 0, 0.95) 65%
+  );
+}
+
+.faux-3d-specular {
+  background: radial-gradient(
+    45vmin circle at var(--x) var(--y),
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    transparent 50%
+  );
+}
+
+.mouse-bloom {
+  background: radial-gradient(
+    70vmin circle at var(--x) var(--y),
+    rgba(193, 221, 199, 0.57) 0%,
+    rgba(0, 20, 10, 0.2) 40%,
+    transparent 70%
+  );
+}
+
+.fog-layer {
+  background: radial-gradient(ellipse at center, rgba(147, 192, 166, 0.26) 0%, transparent 60%);
+}
+
+.vignette {
+  background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.21) 80%, black 100%);
+}
+
+.particle-canvas {
+  mask-image: radial-gradient(circle, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle, black 40%, transparent 85%);
+}
+
+/* Keyframes */
+@keyframes sceneEntry {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes introFade {
+  0% { filter: brightness(0) contrast(1.2) saturate(0); }
+  100% { filter: brightness(1) contrast(1.11) saturate(1); }
+}
+
+@keyframes introGlow {
+  0% { filter: brightness(7) contrast(-1) blur(30px) saturate(0); opacity: 0; }
+  100% { filter: brightness(1) contrast(1) blur(0) saturate(1); opacity: 1; }
+}
+
+@keyframes textEntry {
+  0% { opacity: 0; filter: blur(1vmin); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes pulseBurst {
+  0% { opacity: 0.5; filter: blur(0.5vmin); transform: scale(1); }
+  100% { opacity: 1; filter: blur(1.5vmin); transform: scale(1.05); }
+}
+
+@keyframes rotateRays {
+  from { transform: rotate(0deg) scale(1.4); }
+  to { transform: rotate(360deg) scale(1.4); }
+}
+
+@keyframes fogMove {
+  0% { transform: translateX(-5%) translateY(0); }
+  100% { transform: translateX(5%) translateY(2%); }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cinema-card-enter {
+  opacity: 0;
+  animation: cardReveal 280ms var(--ease-out-expo) forwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cinema-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(110, 231, 183, 0.55);
+  }
+  .cinema-card:hover .cinema-poster {
+    transform: scale(1.04);
+  }
+}
+
+.cinema-card:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-card-enter {
+    animation: textEntry 180ms ease-out forwards;
+  }
+  .cinema-card:hover,
+  .cinema-card:hover .cinema-poster,
+  .cinema-card:active {
+    transform: none;
+  }
+}
